@@ -90,10 +90,10 @@ The screens for the queue and one claim, in the brand.
 
 Success criteria:
 
-- [ ] Vitest tests with a mocked fetch cover the queue table, the state counts, the money format and the claim page with and without a decision.
-- [ ] With the Playwright MCP server, `http://localhost:5173` shows 25 claims and the state counts; clicking CLM-1001 opens its story, items and documents.
-- [ ] After `uv run -m agent CLM-1001`, the claim page shows the decision, payout, reason and policy section.
-- [ ] `npm run check:ts` passes with coverage of 80% or more.
+- [x] Vitest tests with a mocked fetch cover the queue table, the state counts, the money format and the claim page with and without a decision.
+- [x] With the Playwright MCP server, `http://localhost:5173` shows 25 claims and the state counts; clicking CLM-1001 opens its story, items and documents.
+- [x] After `uv run -m agent CLM-1001`, the claim page shows the decision, payout, reason and policy section.
+- [x] `npm run check:ts` passes with coverage of 80% or more.
 
 ## Phase 5: Live steps, sign-off and instructions
 

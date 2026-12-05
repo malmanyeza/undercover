@@ -1,0 +1,309 @@
+:root {
+  --page: #f0f4f5;
+  --panel: #ffffff;
+  --ink: #073b4c;
+  --muted: #5b7078;
+  --sea-green: #06d6a0;
+  --marigold: #ffc145;
+  --coral: #f78c6b;
+  --cerulean: #118ab2;
+  --raspberry: #ef476f;
+  --sea-green-ink: #047a5c;
+  --marigold-ink: #7a5b0e;
+  --coral-ink: #a34d24;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.topbar {
+  display: flex;
+  align-items: baseline;
+  padding: 14px 24px 0;
+}
+
+.brand {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 24px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.page {
+  max-width: 880px;
+  margin: 0;
+  padding: 4px 24px 48px;
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 12px 0;
+}
+
+h2 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.muted {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.crumb {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.crumb a {
+  color: var(--cerulean);
+  text-decoration: none;
+}
+
+.claim-meta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 0 0 16px;
+}
+
+.panel {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin: 0 0 16px;
+}
+
+.counts {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  padding: 0;
+  margin: 4px 0 16px;
+}
+
+.counts li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.count {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 15px;
+}
+
+.badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 1px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge.waiting {
+  background: var(--cerulean);
+  color: #ffffff;
+}
+
+.badge.in_progress {
+  background: var(--marigold);
+  color: var(--ink);
+}
+
+.badge.waiting_for_signoff {
+  background: var(--coral);
+  color: var(--ink);
+}
+
+.badge.decided {
+  background: var(--sea-green);
+  color: var(--ink);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  padding: 6px 10px 6px 0;
+}
+
+td {
+  padding: 7px 10px 7px 0;
+  border-top: 1px solid #e4ebee;
+}
+
+th.number,
+td.number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+td.number,
+.number {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13.5px;
+}
+
+tr.total td {
+  border-top: 2px solid var(--ink);
+  font-weight: 600;
+}
+
+td a {
+  color: var(--cerulean);
+  text-decoration: none;
+}
+
+summary {
+  cursor: pointer;
+  margin: 6px 0;
+}
+
+pre {
+  background: #f7fafa;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12.5px;
+  white-space: pre-wrap;
+}
+
+.policy {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 4px 12px;
+  margin: 0;
+}
+
+.policy dt {
+  color: var(--muted);
+}
+
+.policy dd {
+  margin: 0;
+}
+
+.decision-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 8px;
+}
+
+.decision-tag {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 2px 12px;
+  font-weight: 600;
+}
+
+.decision-tag.approve {
+  background: var(--sea-green);
+}
+
+.decision-tag.decline {
+  background: var(--raspberry);
+  color: #ffffff;
+}
+
+.decision-tag.refer {
+  background: var(--marigold);
+}
+
+.payout {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.payment {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  color: var(--sea-green-ink);
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.steps li {
+  border-top: 1px solid #e4ebee;
+  padding: 6px 0;
+}
+
+.steps .step-kind {
+  display: inline-block;
+  width: 52px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.steps li.tool .step-kind {
+  color: var(--cerulean);
+}
+
+.steps li.model .step-kind {
+  color: var(--sea-green-ink);
+}
+
+.steps .step-text {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12.5px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.signoff {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.signoff select {
+  font: inherit;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #cdd8db;
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.signoff button {
+  font: inherit;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: none;
+  background: var(--sea-green);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.instructions {
+  white-space: pre-wrap;
+  font-size: 15px;
+}

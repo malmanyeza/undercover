@@ -26,6 +26,14 @@ async def lifespan(_: FastAPI):
 app = FastAPI(title="UnderCover", lifespan=lifespan)
 
 
+@app.middleware("http")
+async def no_store(request, call_next):
+    """Keep browsers from caching API responses; handlers watch states change."""
+    response = await call_next(request)
+    response.headers["Cache-Control"] = "no-store"
+    return response
+
+
 class Item(BaseModel):
     description: str
     category: str

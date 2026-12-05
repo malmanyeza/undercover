@@ -1,19 +1,17 @@
-import { useEffect, useState } from "react";
+import { ClaimPage, QueuePage } from "./pages";
+import { useHashRoute } from "./router";
 
 export function App() {
-  const [status, setStatus] = useState("checking");
-
-  useEffect(() => {
-    void fetch("/api/health")
-      .then((response) => (response.ok ? "up" : "down"))
-      .catch(() => "down")
-      .then(setStatus);
-  }, []);
-
+  const hash = useHashRoute();
+  const claim = /^#\/claims\/([\w-]+)$/.exec(hash);
   return (
-    <main>
-      <h1>UnderCover</h1>
-      <p>Backend: {status}</p>
-    </main>
+    <>
+      <header className="topbar">
+        <a className="brand" href="#/">
+          UnderCover
+        </a>
+      </header>
+      {claim ? <ClaimPage key={claim[1]} claimId={claim[1]} /> : <QueuePage />}
+    </>
   );
 }
