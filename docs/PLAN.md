@@ -118,10 +118,10 @@ Success criteria:
 
 Success criteria:
 
-- [ ] `npm run e2e` passes, including the sign-off test that shows a $1,250.00 payment blocked until sign-off.
-- [ ] A live run of `uv run -m agent` over the full queue finishes with every claim `decided` or `waiting_for_signoff`, none `in_progress`, and no payment over $1,000 without a sign-off.
-- [ ] `docs/STATUS.md` describes what is built and how to run it.
-- [ ] `npm run check` passes end to end.
+- [x] `npm run e2e` passes, including the sign-off test that shows a $1,250.00 payment blocked until sign-off.
+- [x] A live run of `uv run -m agent` over the full queue finishes with every claim `decided` or `waiting_for_signoff`, none `in_progress`, and no payment over $1,000 without a sign-off.
+- [x] `docs/STATUS.md` describes what is built and how to run it.
+- [x] `npm run check` passes end to end.
 
 ## Not in this plan
 

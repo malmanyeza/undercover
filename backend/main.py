@@ -10,7 +10,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
 from backend import db
-from backend.seed import seed
+from backend.seed import counts, seed
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
@@ -330,6 +330,13 @@ def list_handlers() -> list[Handler]:
             " FROM handlers ORDER BY handler_id"
         ).fetchall()
     return [Handler(**dict(row)) for row in rows]
+
+
+@app.post("/api/seed", operation_id="seed")
+def reseed() -> dict[str, int]:
+    """Rebuild the database from data/."""
+    seed()
+    return counts()
 
 
 @app.post("/api/claims/{claim_id}/start", operation_id="start_claim")
