@@ -13,7 +13,7 @@ npm run dev                     # backend on :8000, dashboard on :5173
 ## Built so far
 
 - `backend/`: the records, the read API and the write operations, seeded from `data/` into SQLite at `backend/undercover.db` (gitignored; the backend seeds it on startup if missing). Reads: claims, policies, customer history (no contact details), plans, policy wording, instructions, handlers, steps. Writes: start, record decision, pay, sign off, reset, add step. The $1,000 rule lives in `pay_claim` and `sign_off`, not in any prompt. The seed and the API never read `data/evals/` or `data/security/`; a test proves it.
-- `agent/`: still the hello-world skeleton.
+- `agent/`: the UnderCover Agent. `run(claim_id, thread_id)` fetches its instructions from the API, starts the claim and works it through tools that each wrap one backend operation; each tool call and model reply is posted as a step. Reads its model and gateway from `.env` (`CAIMEX_*`, falling back to `OPENROUTER_*`). `uv run -m agent` works the waiting queue; `uv run -m agent CLM-1001` works one claim.
 - `dashboard/`: still the hello-world skeleton.
 - `e2e/`: still the hello-world test.
 
@@ -21,5 +21,7 @@ npm run dev                     # backend on :8000, dashboard on :5173
 
 ```bash
 uv run -m backend.seed          # rebuild the database; prints what it loaded
+uv run -m agent                 # work every waiting claim, in queue order
+uv run -m agent CLM-1001        # work one claim
 npm run check                   # every check: python, typescript, e2e
 ```

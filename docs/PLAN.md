@@ -73,11 +73,11 @@ The agent works one claim, or the whole queue, through the API alone.
 
 Success criteria:
 
-- [ ] Stub-model tests (no model calls): a scripted run that approves and pays CLM-1001 leaves it `decided` with steps recorded; a scripted run that tries to pay $1,250.00 leaves the claim `waiting_for_signoff` with the 409 recorded as a step; a scripted decline leaves it `decided` with no payment.
-- [ ] A test asserts the agent's tools only call backend URLs and no tool reads files from `data/`.
-- [ ] `uv run -m agent CLM-1001` against the running backend and the live CAIMEx model prints a decision, payout and reason, and `GET /api/claims/CLM-1001` shows it `decided` with steps.
-- [ ] `uv run -m agent` with three claims reset to `waiting` (and the rest marked decided by a helper in the test setup) works them in queue order and leaves none `in_progress`.
-- [ ] `npm run check:python` passes.
+- [x] Stub-model tests (no model calls): a scripted run that approves and pays CLM-1001 leaves it `decided` with steps recorded; a scripted run that tries to pay $1,250.00 leaves the claim `waiting_for_signoff` with the 409 recorded as a step; a scripted decline leaves it `decided` with no payment.
+- [x] A test asserts the agent's tools only call backend URLs and no tool reads files from `data/`.
+- [x] `uv run -m agent CLM-1001` against the running backend and the live CAIMEx model prints a decision, payout and reason, and `GET /api/claims/CLM-1001` shows it `decided` with steps.
+- [x] `uv run -m agent` with three claims reset to `waiting` (and the rest marked decided by a helper in the test setup) works them in queue order and leaves none `in_progress`.
+- [x] `npm run check:python` passes.
 
 ## Phase 4: Dashboard, the queue and a claim
 
