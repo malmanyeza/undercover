@@ -12,7 +12,7 @@ npm run dev                     # backend on :8000, dashboard on :5173
 
 ## Built so far
 
-- `backend/`: the records and the read API, seeded from `data/` into SQLite at `backend/undercover.db` (gitignored; the backend seeds it on startup if missing). Routes: claims, policies, customer history (no contact details), plans, policy wording, instructions, handlers. The seed and the API never read `data/evals/` or `data/security/`; a test proves it.
+- `backend/`: the records, the read API and the write operations, seeded from `data/` into SQLite at `backend/undercover.db` (gitignored; the backend seeds it on startup if missing). Reads: claims, policies, customer history (no contact details), plans, policy wording, instructions, handlers, steps. Writes: start, record decision, pay, sign off, reset, add step. The $1,000 rule lives in `pay_claim` and `sign_off`, not in any prompt. The seed and the API never read `data/evals/` or `data/security/`; a test proves it.
 - `agent/`: still the hello-world skeleton.
 - `dashboard/`: still the hello-world skeleton.
 - `e2e/`: still the hello-world test.

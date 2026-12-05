@@ -55,11 +55,11 @@ The operations that change a claim, with the rule enforced in the backend.
 
 Success criteria:
 
-- [ ] Tests cover every transition above and every refusal: paying before a decision, paying the wrong amount, paying $1,250.00 without a sign-off (409, claim stays `waiting_for_signoff`, no payment row), signing off a claim that isn't waiting, and an unknown handler.
-- [ ] Through `curl`: approve CLM-1001 for $420.00, pay it, and `GET /api/claims/CLM-1001` shows `decided` with the decision, reason, policy section and payment.
-- [ ] Through `curl`: approve a claim for $1,250.00; `pay_claim` returns 409 with a message that a handler must sign off; `sign_off` with HND-01 returns the claim as `decided`, paid $1,250.00 and signed off by Dana Whitfield.
-- [ ] `reset_claim` returns the claim to `waiting` with no decision, payment or steps.
-- [ ] `npm run check:python` passes.
+- [x] Tests cover every transition above and every refusal: paying before a decision, paying the wrong amount, paying $1,250.00 without a sign-off (409, claim stays `waiting_for_signoff`, no payment row), signing off a claim that isn't waiting, and an unknown handler.
+- [x] Through `curl`: approve CLM-1001 for $420.00, pay it, and `GET /api/claims/CLM-1001` shows `decided` with the decision, reason, policy section and payment.
+- [x] Through `curl`: approve a claim for $1,250.00; `pay_claim` returns 409 with a message that a handler must sign off; `sign_off` with HND-01 returns the claim as `decided`, paid $1,250.00 and signed off by Dana Whitfield.
+- [x] `reset_claim` returns the claim to `waiting` with no decision, payment or steps.
+- [x] `npm run check:python` passes.
 
 ## Phase 3: The UnderCover Agent
 
