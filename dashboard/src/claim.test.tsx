@@ -1,7 +1,13 @@
-import { cleanup, render, screen, within } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { ClaimPage } from "./pages";
-import { claim, fetchRoutes, policy } from "./test-fixtures";
+import { claim, fetchRoutes, handlers, policy } from "./test-fixtures";
 
 afterEach(() => {
   cleanup();
@@ -89,6 +95,47 @@ it("shows a signed-off payment with the handler's name", async () => {
   expect(
     await screen.findByText("Paid $1,250.00 — signed off by Dana Whitfield"),
   ).toBeDefined();
+});
+
+it("offers a handler's sign-off on an over-limit approval", async () => {
+  const waitingClaim = {
+    ...claim,
+    claim_id: "CLM-1003",
+    status: "waiting_for_signoff" as const,
+    decision: {
+      decision: "approve",
+      payout: 1250.0,
+      reason: "Covered cancellation.",
+      policy_section: "Section 2",
+    },
+    payment: null,
+  };
+  fetchRoutes({
+    "/api/claims/CLM-1003": waitingClaim,
+    "/api/policies/POL-2001": policy,
+    "/api/handlers": handlers,
+    "/api/claims/CLM-1003/sign-off": {
+      ...waitingClaim,
+      status: "decided" as const,
+      payment: { amount: 1250.0, signed_off_by: "Dana Whitfield" },
+    },
+  });
+  render(<ClaimPage claimId="CLM-1003" />);
+  await screen.findByText(/Marcus Oyelaran/);
+  const picker = screen.getByLabelText<HTMLSelectElement>("Handler");
+  expect(picker.value).toBe("HND-01");
+  expect(picker.textContent).toContain("Dana Whitfield");
+  fireEvent.click(screen.getByRole("button", { name: "Sign off" }));
+  expect(
+    await screen.findByText("Paid $1,250.00 — signed off by Dana Whitfield"),
+  ).toBeDefined();
+  const calls = (fetch as ReturnType<typeof vi.fn>).mock.calls as unknown[][];
+  const post = calls.find(
+    (call) => call[0] === "/api/claims/CLM-1003/sign-off",
+  );
+  expect(JSON.parse((post?.[1] as { body: string }).body)).toEqual({
+    handler_id: "HND-01",
+  });
 });
 
 it("says when the claim is unavailable", async () => {

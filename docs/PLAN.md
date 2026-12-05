@@ -105,11 +105,11 @@ What the agent is doing, the one handler action, and the read-only instructions.
 
 Success criteria:
 
-- [ ] Vitest tests cover the steps list, polling that stops once the claim leaves `in_progress`, the sign-off flow and the instructions page.
-- [ ] With the Playwright MCP server, while `uv run -m agent CLM-1001` runs, the steps panel fills in step by step without a reload.
-- [ ] With the Playwright MCP server, a claim set up as approved for $1,250.00 shows Waiting for sign-off; signing off as Dana Whitfield shows it Decided and paid $1,250.00.
-- [ ] The instructions page shows the same text as `GET /api/instructions` and has no input or edit button.
-- [ ] `npm run check:ts` passes.
+- [x] Vitest tests cover the steps list, polling that stops once the claim leaves `in_progress`, the sign-off flow and the instructions page.
+- [x] With the Playwright MCP server, while `uv run -m agent CLM-1001` runs, the steps panel fills in step by step without a reload.
+- [x] With the Playwright MCP server, a claim set up as approved for $1,250.00 shows Waiting for sign-off; signing off as Dana Whitfield shows it Decided and paid $1,250.00.
+- [x] The instructions page shows the same text as `GET /api/instructions` and has no input or edit button.
+- [x] `npm run check:ts` passes.
 
 ## Phase 6: End-to-end tests and handover
 

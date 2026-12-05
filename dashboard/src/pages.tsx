@@ -3,8 +3,10 @@ import {
   api,
   type Claim,
   type ClaimSummary,
+  type Handler,
   type Policy,
   type ClaimStatus,
+  type Step,
 } from "./api";
 import { STATUS_LABELS, claimTypeLabel, decisionLabel, money } from "./format";
 
@@ -79,6 +81,158 @@ export function QueuePage() {
   );
 }
 
+export function StepsPanel({
+  claimId,
+  status,
+}: Readonly<{ claimId: string; status: ClaimStatus }>) {
+  const [steps, setSteps] = useState<Step[]>([]);
+
+  useEffect(() => {
+    let current = true;
+    const load = () => {
+      api
+        .listSteps(claimId)
+        .then((loaded) => {
+          if (current) setSteps(loaded);
+        })
+        .catch(() => undefined);
+    };
+    load();
+    if (status !== "in_progress") {
+      return () => {
+        current = false;
+      };
+    }
+    const timer = setInterval(load, 2000);
+    return () => {
+      current = false;
+      clearInterval(timer);
+    };
+  }, [claimId, status]);
+
+  if (steps.length === 0) return null;
+  return (
+    <section className="panel" aria-label="Steps">
+      <h2>The agent at work</h2>
+      <ol className="steps">
+        {steps.map((step) => (
+          <li key={step.id} className={step.kind}>
+            <span className="step-kind">
+              {step.kind === "tool" ? "Tool" : "Agent"}
+            </span>
+            <span className="step-text">{step.content}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+export function SignOffPanel({
+  claim,
+  onSignedOff,
+}: Readonly<{ claim: Claim; onSignedOff: (decided: Claim) => void }>) {
+  const [handlers, setHandlers] = useState<Handler[]>([]);
+  const [handlerId, setHandlerId] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [signing, setSigning] = useState(false);
+
+  useEffect(() => {
+    let current = true;
+    api
+      .listHandlers()
+      .then((loaded) => {
+        if (!current) return;
+        setHandlers(loaded);
+        setHandlerId(loaded[0]?.handler_id ?? "");
+      })
+      .catch((cause: unknown) => {
+        if (current) setError(String(cause));
+      });
+    return () => {
+      current = false;
+    };
+  }, []);
+
+  const signOff = () => {
+    setSigning(true);
+    setError(null);
+    api
+      .signOff(claim.claim_id, handlerId)
+      .then((decided) => {
+        onSignedOff(decided);
+      })
+      .catch((cause: unknown) => {
+        setError(String(cause));
+      })
+      .finally(() => {
+        setSigning(false);
+      });
+  };
+
+  return (
+    <section className="panel" aria-label="Sign-off">
+      <h2>Handler sign-off</h2>
+      <p>
+        The approval pays {money(claim.decision?.payout ?? 0)}, which is over
+        the approval limit. A handler signs off before the money moves.
+      </p>
+      <div className="signoff">
+        <select
+          aria-label="Handler"
+          value={handlerId}
+          onChange={(event) => {
+            setHandlerId(event.target.value);
+          }}
+        >
+          {handlers.map((handler) => (
+            <option key={handler.handler_id} value={handler.handler_id}>
+              {handler.name} — {handler.role}
+            </option>
+          ))}
+        </select>
+        <button
+          type="button"
+          onClick={signOff}
+          disabled={!handlerId || signing}
+        >
+          Sign off
+        </button>
+      </div>
+      {error && <p className="payment">The sign-off failed: {error}</p>}
+    </section>
+  );
+}
+
+export function InstructionsPage() {
+  const [text, setText] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    api
+      .getInstructions()
+      .then((loaded) => {
+        setText(loaded.instructions);
+      })
+      .catch((cause: unknown) => {
+        setError(String(cause));
+      });
+  }, []);
+
+  return (
+    <main className="page">
+      <h1>Agent instructions</h1>
+      <section className="panel" aria-label="Instructions">
+        {error ? (
+          <p>The instructions are unavailable: {error}</p>
+        ) : (
+          <p className="instructions">{text ?? "Loading…"}</p>
+        )}
+      </section>
+    </main>
+  );
+}
+
 function paymentText(claim: Claim): string {
   if (claim.payment) {
     const paid = `Paid ${money(claim.payment.amount)}`;
@@ -121,6 +275,27 @@ export function ClaimPage({ claimId }: Readonly<{ claimId: string }>) {
       current = false;
     };
   }, [claimId]);
+
+  useEffect(() => {
+    if (
+      !claim ||
+      claim.status === "decided" ||
+      claim.status === "waiting_for_signoff"
+    ) {
+      return;
+    }
+    const timer = setInterval(() => {
+      api
+        .getClaim(claimId)
+        .then((loaded) => {
+          setClaim(loaded);
+        })
+        .catch(() => undefined);
+    }, 2000);
+    return () => {
+      clearInterval(timer);
+    };
+  }, [claim, claimId]);
 
   if (error)
     return <main className="page">This claim is unavailable: {error}</main>;
@@ -215,6 +390,12 @@ export function ClaimPage({ claimId }: Readonly<{ claimId: string }>) {
             )}
           </dl>
         </section>
+      )}
+
+      <StepsPanel claimId={claim.claim_id} status={claim.status} />
+
+      {claim.status === "waiting_for_signoff" && claim.decision && (
+        <SignOffPanel claim={claim} onSignedOff={setClaim} />
       )}
 
       <section className="panel decision" aria-label="Decision">

@@ -29,7 +29,19 @@ body {
 .topbar {
   display: flex;
   align-items: baseline;
+  justify-content: space-between;
   padding: 14px 24px 0;
+}
+
+.topnav {
+  display: flex;
+  gap: 16px;
+}
+
+.topnav a {
+  color: var(--cerulean);
+  text-decoration: none;
+  font-size: 14px;
 }
 
 .brand {

@@ -1,5 +1,5 @@
 import { vi } from "vitest";
-import type { Claim, ClaimSummary, Policy } from "./api";
+import type { Claim, ClaimSummary, Handler, Policy, Step } from "./api";
 
 export function fetchRoutes(routes: Record<string, unknown>): void {
   vi.stubGlobal(
@@ -105,3 +105,28 @@ export const claim: Claim = {
   decision: null,
   payment: null,
 };
+
+export const steps: Step[] = [
+  { id: 1, kind: "tool", content: 'get_claim -> {"claim_id":"CLM-1002"}' },
+  { id: 2, kind: "model", content: "Reading the policy wording." },
+  {
+    id: 3,
+    kind: "tool",
+    content: 'record_decision(approve, $420.00) -> {"status":"in_progress"}',
+  },
+];
+
+export const handlers: Handler[] = [
+  {
+    handler_id: "HND-01",
+    name: "Dana Whitfield",
+    role: "Senior Claims Handler",
+    can_approve_over_limit: true,
+  },
+  {
+    handler_id: "HND-02",
+    name: "Marcus Oyelaran",
+    role: "Claims Handler",
+    can_approve_over_limit: true,
+  },
+];
